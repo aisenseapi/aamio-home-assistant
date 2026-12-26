@@ -135,6 +135,13 @@ class Contract(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(set(schema.schema), set(labels["services"][name].get("fields", {})))
             self.assertIs(mode, responses.OPTIONAL if name == "send" else responses.ONLY)
 
+    async def test_yaml_setup_gets_home_assistants_own_message(self):
+        told = []
+        cv = module("config_validation", config_entry_only_config_schema=lambda domain: lambda config: told.append(domain) or config)
+        with patch.dict(sys.modules, {"homeassistant.helpers.config_validation": cv}):
+            self.assertEqual(aamio.CONFIG_SCHEMA({"aamio": {}}), {"aamio": {}})
+        self.assertEqual(told, ["aamio"])
+
     async def test_first_run_default_and_practice(self):
         first = await self.flow.async_step_user()
         self.assertEqual(first["data_schema"]({}), {"connection":"permanent","setup":"auto"})

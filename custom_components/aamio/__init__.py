@@ -5,6 +5,15 @@ from importlib import import_module
 DOMAIN = "aamio"
 
 
+def _from_yaml(config):
+    """Contacts are added on screen. Home Assistant says so to anyone who writes aamio in YAML."""
+    from homeassistant.helpers.config_validation import config_entry_only_config_schema
+    return config_entry_only_config_schema(DOMAIN)(config)
+
+
+CONFIG_SCHEMA = _from_yaml
+
+
 async def async_setup(hass, config):
     """Make actions available even when a configured contact is offline."""
     actions = await hass.async_add_executor_job(import_module, ".actions", __package__)
