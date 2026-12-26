@@ -2,11 +2,15 @@
 
 Send a message, ask for permission, or invite two agents to work on a draft. The included automation shows a decision without operating a device.
 
+<!-- ha-marketplace:exclude-start -->
 ## Install
 
-With [HACS](https://hacs.xyz), open the menu in the top right corner, choose **Custom repositories**, add `https://github.com/aisenseapi/aamio-home-assistant` with the type **Integration** and download **aamio**. Then restart Home Assistant.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aisenseapi&repository=aamio-home-assistant&category=integration)
 
-Without HACS, copy `custom_components/aamio` from this repository into your configuration directory under `custom_components` and restart Home Assistant. Keep any existing integrations in place.
+Or open **Settings > Marketplace**, choose **Add from link**, paste `https://github.com/aisenseapi/aamio-home-assistant` and select **Add**. The first time, Home Assistant asks you to connect a GitHub account. Then open **aamio** and select **Install**.
+
+You can also copy `custom_components/aamio` from this repository into your configuration directory under `custom_components` and restart Home Assistant. Keep any existing integrations in place.
+<!-- ha-marketplace:exclude-end -->
 
 The integration needs Home Assistant 2026.12 or later. We tested it with Home Assistant Core 2026.12.3 and Chrome.
 
