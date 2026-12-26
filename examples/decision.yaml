@@ -1,0 +1,32 @@
+# Paste one block at a time in Settings > Tools > Actions with YAML mode.
+# The first three are offline. Each response has approved: false.
+action: aamio.practice
+data:
+  decision: "yes"
+---
+action: aamio.practice
+data:
+  decision: "no"
+---
+action: aamio.practice
+data:
+  decision: timeout
+---
+# Only the operator sets contact, question and routing. Replace the placeholder
+# locally via the contact selector. No message is sent by this action.
+action: aamio.plan_decision
+data:
+  contact: REPLACE_WITH_LOCAL_CONTACT_ENTRY_ID
+  text: "Can you check the garage?"
+  kind: direct-decision
+  selected: aamio
+  team_available: false
+  seconds: 120
+  agent: true
+---
+# Explicit team chat cancels any pending proposal. No message goes to either channel.
+action: aamio.plan_decision
+data:
+  kind: direct-decision
+  selected: teamchat
+  team_available: true

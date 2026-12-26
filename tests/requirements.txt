@@ -1,0 +1,6 @@
+PyNaCl==1.6.2
+aamio==0.7.25
+PyYAML==6.0.3
+Jinja2==3.1.6
+probatio==0.13.0
+voluptuous==0.16.0

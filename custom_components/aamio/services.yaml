@@ -1,0 +1,144 @@
+practice:
+  fields:
+    decision:
+      required: false
+      selector:
+        select: {options: ["yes", "no", "timeout"]}
+
+plan_decision:
+  fields:
+    contact:
+      required: false
+      selector:
+        config_entry: {integration: aamio}
+    text:
+      required: false
+      selector:
+        text: {multiline: true}
+    kind:
+      required: false
+      selector:
+        select: {options: [direct-decision, local, group, other]}
+    selected:
+      required: false
+      selector:
+        select: {options: [aamio, auto, teamchat, local, other]}
+    team_available:
+      required: false
+      selector:
+        boolean: {}
+    seconds:
+      required: false
+      default: 120
+      selector:
+        number: {min: 10, max: 300, step: 1, mode: box, unit_of_measurement: s}
+    agent:
+      required: false
+      default: false
+      selector:
+        boolean: {}
+
+send:
+  fields:
+    contact:
+      required: true
+      selector:
+        config_entry: {integration: aamio}
+    text:
+      required: true
+      selector:
+        text: {multiline: true}
+
+ask:
+  fields:
+    contact:
+      required: true
+      selector:
+        config_entry: {integration: aamio}
+    text:
+      required: true
+      selector:
+        text: {multiline: true}
+    kind:
+      required: false
+      default: "decision"
+      selector:
+        select: {options: [{value: decision, label: "Yes or no"}, {value: question, label: "Written answer"}]}
+    seconds:
+      required: false
+      default: 120
+      selector:
+        number: {min: 10, max: 300, step: 1, mode: box, unit_of_measurement: s}
+
+suggest:
+  fields:
+    model:
+      required: true
+      selector:
+        entity: {filter: {domain: ai_task}}
+    text:
+      required: true
+      selector:
+        text: {multiline: true}
+    share:
+      required: true
+      selector:
+        boolean: {}
+
+team:
+  fields:
+    writer:
+      required: true
+      selector:
+        config_entry: {integration: aamio}
+    reviewer:
+      required: true
+      selector:
+        config_entry: {integration: aamio}
+    text:
+      required: true
+      selector:
+        text: {multiline: true}
+    steps:
+      required: false
+      default: "3"
+      selector:
+        select: {options: [{value: "3", label: "Revision (Auto)"}, {value: "2", label: "Review (Custom)"}]}
+    seconds:
+      required: false
+      default: 120
+      selector:
+        number: {min: 10, max: 300, step: 1, mode: box, unit_of_measurement: s}
+    share:
+      required: true
+      selector:
+        boolean: {}
+
+ai_team:
+  fields:
+    model:
+      required: true
+      selector:
+        entity: {filter: {domain: ai_task}}
+    review_model:
+      required: false
+      selector:
+        entity: {filter: {domain: ai_task}}
+    text:
+      required: true
+      selector:
+        text: {multiline: true}
+    steps:
+      required: false
+      default: "3"
+      selector:
+        select: {options: [{value: "3", label: "Revision (Auto)"}, {value: "2", label: "Review (Custom)"}]}
+    seconds:
+      required: false
+      default: 120
+      selector:
+        number: {min: 10, max: 300, step: 1, mode: box, unit_of_measurement: s}
+    share:
+      required: true
+      selector:
+        boolean: {}

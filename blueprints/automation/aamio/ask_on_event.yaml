@@ -1,0 +1,70 @@
+blueprint:
+  name: "aamio: Ask a contact when a sensor turns on"
+  description: >
+    Ask a trusted contact for a decision. Display the result in Home Assistant.
+    This example cannot operate a device. The question is sent every time the
+    selected sensor changes from off to on while no previous run is active.
+  domain: automation
+  input:
+    sensor:
+      name: Sensor
+      selector:
+        entity:
+          filter:
+            domain: binary_sensor
+    contact:
+      name: Permanent contact
+      selector:
+        config_entry:
+          integration: aamio
+    question:
+      name: Question
+      description: Only this text is sent. Do not include codes, secrets or templates.
+      default: "The test sensor turned on. Should someone check it?"
+      selector:
+        text:
+    seconds:
+      name: Time to reply
+      default: 120
+      selector:
+        number:
+          min: 10
+          max: 300
+          step: 1
+          mode: box
+          unit_of_measurement: s
+mode: single
+max_exceeded: silent
+triggers:
+  - trigger: state
+    entity_id: !input sensor
+    from: "off"
+    to: "on"
+actions:
+  - action: aamio.ask
+    data:
+      contact: !input contact
+      text: !input question
+      kind: decision
+      seconds: !input seconds
+    response_variable: answer
+    continue_on_error: true
+  - action: persistent_notification.create
+    data:
+      title: "aamio decision"
+      message: >-
+        {% if answer is not defined or answer is not mapping %}
+          No confirmed answer. Check the connection and the automation trace.
+        {% elif answer.status == 'yes' and answer.approved is sameas true %}
+          The contact answered yes.
+        {% elif answer.status == 'no' %}
+          The contact answered no.
+        {% elif answer.status == 'timeout' %}
+          Time expired without a verified answer.
+        {% else %}
+          No confirmed answer.
+        {% endif %}
+        {% if answer is defined and answer is mapping and answer.cleanup == 'unconfirmed' %}
+          Inbox closure was not confirmed.
+        {% endif %}
+        No device action was taken.

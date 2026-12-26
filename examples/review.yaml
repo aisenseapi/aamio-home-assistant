@@ -1,0 +1,16 @@
+# Replace both contact IDs using the selectors in the action editor.
+# Run only with two contacts that you intend to share this task with.
+alias: Review a stock report with two contacts
+mode: single
+sequence:
+  - action: aamio.team
+    data:
+      writer: REPLACE_WITH_WRITER_ENTRY_ID
+      reviewer: REPLACE_WITH_REVIEWER_ENTRY_ID
+      share: true
+      text: "The workshop needs 19 lamps and has 12. Write a stock update."
+      seconds: 120
+      steps: "3"
+    response_variable: result
+  - stop: Review complete
+    response_variable: result

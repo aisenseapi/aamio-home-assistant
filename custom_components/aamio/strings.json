@@ -1,0 +1,357 @@
+{
+  "config": {
+    "step": {
+      "reconfigure": {
+        "title": "How should Home Assistant find this contact?",
+        "description": "Keep the current keys. Choose lookup while the contact is online, or replace an expired private address. Updating stops this contact's pending requests.",
+        "data": {
+          "route": "Delivery",
+          "address": "New private write address (Custom only)"
+        }
+      },
+      "user": {
+        "title": "Connect to aamio",
+        "description": "Permanent saves a contact on this Home Assistant. Practice runs a local stock check with no account or keys. Auto uses one code. Custom lets you supply separate keys or a private address.",
+        "data": {
+          "connection": "Connection",
+          "setup": "Permanent setup"
+        }
+      },
+      "auto": {
+        "title": "Add a contact",
+        "description": "{connection_warning}\n\nIn your aamio extension, choose **Connect a service** and **Copy the code**. This enables lookup while the panel is open. Paste a fresh code for Home Assistant here. Home Assistant stores the private key and may include it in backups. Setup sends no messages.",
+        "data": {
+          "name": "Contact name",
+          "code": "aamio code"
+        }
+      },
+      "custom": {
+        "title": "Set up a contact manually",
+        "description": "{connection_warning}\n\nEnter a new code or both keys. Check the contact key privately. Home Assistant stores the private key and any address you enter.\n\nLeave the address blank to look up the contact by key. A fixed address expires and disables lookup. If a field is invalid, enter the code or both keys again.",
+        "data": {
+          "name": "Contact name",
+          "code": "aamio code",
+          "seed": "Service seed (64 hex characters)",
+          "person": "Contact public key (43 characters)",
+          "address": "Private write address (optional)"
+        }
+      },
+      "practice": {
+        "title": "Check stock together",
+        "description": "A shop needs 12 tripods. One rule checks the shelf. Another calculates the shortage.\n\n**{result}**\n\nChoose **Submit**, then **Finish** to keep this example. To run it again, open **Settings > Tools > Actions**, search for **aamio.practice** and select **Perform action**.\n\nTo add a contact later, add another aamio entry and select **Permanent**.",
+        "data": {}
+      }
+    },
+    "error": {
+      "invalid_name": "Use a short name without keys or codes.",
+      "invalid_address": "Use the 20-character write address without a URL.",
+      "mixed": "Use either a code or the two separate keys.",
+      "practice_only": "Choose Practice at the start to try the sample.",
+      "invalid_code": "Check the code or keys. Use your own extension and copy the whole code."
+    },
+    "abort": {
+      "reconfigure_successful": "Delivery updated. The contact keys are unchanged.",
+      "practice_only": "Practice has no contact. Add a separate Permanent connection.",
+      "already_configured": "This contact or practice example is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Choose an aamio task",
+        "description": "Ask a saved contact for a signed yes or no, or get optional setup advice from a bot. Choosing Off closes this dialog. To manage saved permission for suggestions, use Signed decision settings.",
+        "data": {
+          "mode": "Task"
+        }
+      },
+      "question": {
+        "title": "Ask a bot for advice",
+        "description": "Choice: {choice}\n\nDescribe the task without names, codes or addresses. If using your own bot, paste its complete public contact link. Preview checks the link. For the standard bot, it looks up the current recipient. It sends no question.",
+        "data": {
+          "question": "Question",
+          "link": "Contact link including #key="
+        }
+      },
+      "confirm": {
+        "title": "Check before sending",
+        "description": "Recipient\n\n```\n{recipient}\n```\n\nExact question\n\n```\n{question}\n```\n\nA temporary public poke requests contact. The question and answer are sealed. The bot operator can read the question. No devices, contacts or automations are included. This preview expires in two minutes.",
+        "data": {
+          "next": "Next step"
+        }
+      },
+      "result": {
+        "title": "Suggestion only",
+        "description": "```\n{suggestion}\n```\n\nReview this text yourself. No automation or approval was created. {warning}",
+        "data": {
+          "next": "Next step"
+        }
+      },
+      "decision_settings": {
+        "title": "Allow suggestions for one contact",
+        "description": "Compare the entire key with the contact through a channel you trust. It is on their contact card in aamio.\n\n```\n{key}\n```\n\nSaving enables proposals for this contact only. You must still review every question. Clear Allow to turn off new proposals. Existing scripts that call Ask and wait directly keep their current permissions.",
+        "data": {
+          "verified": "I verified this contact privately",
+          "allow": "Allow signed yes/no suggestions",
+          "prefer_private": "Prefer a private signed answer when either channel fits"
+        }
+      },
+      "decision_review": {
+        "title": "Send one sealed yes/no question?",
+        "description": "Contact and public key\n\n```\n{contact}\n{key}\n```\n\nQuestion\n\n```\n{text}\n```\n\nRoute: aamio ({reason}). The client appends a single-use reply code, YES/NO instructions and a {seconds}-second deadline. Only the result is displayed here. Leave unchecked to cancel.",
+        "data": {
+          "send_once": "Send this question once"
+        }
+      },
+      "decision_result": {
+        "title": "Decision result",
+        "description": "**{result}**\n\nNo device action was taken. {warning}",
+        "data": {}
+      }
+    },
+    "progress": {
+      "asking": "Waiting for the selected bot. Closing this window cannot recall a question already sent.",
+      "decision_asking": "Waiting for a signed answer. Closing cannot recall an already sent question."
+    },
+    "error": {
+      "bot_link": "Copy the complete contact link from your bot, including its key. No fallback is used.",
+      "bot_unavailable": "Could not confirm the standard bot. Check your connection. Nothing was sent.",
+      "bot_question": "Use 1 to 1,200 plain characters. Leave out keys, codes, links, markup and private details.",
+      "decision_verify": "Check the contact privately before allowing suggestions."
+    },
+    "abort": {
+      "bot_off": "Setup helper off. Nothing was sent or changed.",
+      "bot_expired": "This preview has expired or was already used. Start again to check the bot.",
+      "bot_practice": "Practice is offline. Use a permanent entry to request optional advice.",
+      "bot_failed": "No usable reply from the selected bot. Check before asking again. No other bot was contacted.",
+      "bot_timeout": "No answer in time. A question may already have arrived. Check before asking again.",
+      "bot_output": "The reply could not be shown as plain text. Ask for a short reply without links, code or markup.",
+      "bot_done": "Finished. No contact or automation was changed.",
+      "decision_cancel": "Question cancelled. Nothing was sent.",
+      "decision_expired": "No current preview for this contact. Check the channel, permissions and two-minute deadline. Create a fresh plan if needed.",
+      "decision_error": "No confirmed result. Check delivery before trying again. No automatic retry.",
+      "decision_done": "Finished. No automation was triggered."
+    }
+  },
+  "services": {
+    "practice": {
+      "name": "Try a local exercise",
+      "description": "Try the stock check, or choose a simulated answer to \"Can you check the garage?\" Nothing leaves Home Assistant. A simulation can never approve an action.",
+      "fields": {
+        "decision": {
+          "name": "Simulated decision",
+          "description": "Leave blank for the stock exercise."
+        }
+      }
+    },
+    "send": {
+      "name": "Send a message",
+      "description": "Send a signed, encrypted message. A sent status confirms acceptance by the service.",
+      "fields": {
+        "contact": {
+          "name": "Contact",
+          "description": "Choose a permanent aamio contact."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Leave out personal details, codes and secrets. Text may appear in automation traces."
+        }
+      }
+    },
+    "ask": {
+      "name": "Ask and wait",
+      "description": "Ask one contact for permission or a written answer. Use approved in your automation.",
+      "fields": {
+        "contact": {
+          "name": "Contact",
+          "description": "Choose a permanent aamio contact."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Leave out personal details, codes and secrets. Text may appear in automation traces."
+        },
+        "kind": {
+          "name": "Reply type",
+          "description": "Only an explicit decision can approve a request."
+        },
+        "seconds": {
+          "name": "Time to reply",
+          "description": "Seconds per question or review step."
+        }
+      }
+    },
+    "suggest": {
+      "name": "Help me set this up",
+      "description": "Get a draft from a chosen AI Task provider. Review the action and text before using them. Nothing is sent to an aamio contact.",
+      "fields": {
+        "model": {
+          "name": "AI Task",
+          "description": "Select a text model you trust. The provider may be online."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Leave out personal details, codes and secrets. Text may appear in automation traces."
+        },
+        "share": {
+          "name": "I agree to share this text",
+          "description": "Your selected AI Task provider will receive the description you enter."
+        }
+      }
+    },
+    "team": {
+      "name": "Ask two contacts",
+      "description": "Send the task to a writer and a reviewer. Both must be ready for text questions. The result cannot approve an action.",
+      "fields": {
+        "writer": {
+          "name": "Writer",
+          "description": "Choose the contact that will write the draft."
+        },
+        "reviewer": {
+          "name": "Reviewer",
+          "description": "Choose a different contact to check the draft."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Leave out personal details, codes and secrets. Text may appear in automation traces."
+        },
+        "steps": {
+          "name": "Finish after",
+          "description": "Choose whether to return the review to the writer."
+        },
+        "seconds": {
+          "name": "Time to reply",
+          "description": "Seconds per question or review step."
+        },
+        "share": {
+          "name": "I agree to share this text",
+          "description": "The selected participants will receive the task and earlier replies as needed."
+        }
+      }
+    },
+    "ai_team": {
+      "name": "Review with AI Task",
+      "description": "Use one or two AI Task models to draft, check and revise a response. No device control or approval.",
+      "fields": {
+        "model": {
+          "name": "AI Task",
+          "description": "Select a text model you trust. The provider may be online."
+        },
+        "review_model": {
+          "name": "Reviewer model",
+          "description": "Leave empty to use the same model for both roles."
+        },
+        "text": {
+          "name": "Text",
+          "description": "Leave out personal details, codes and secrets. Text may appear in automation traces."
+        },
+        "steps": {
+          "name": "Finish after",
+          "description": "Choose whether to return the review to the writer."
+        },
+        "seconds": {
+          "name": "Time to reply",
+          "description": "Seconds per question or review step."
+        },
+        "share": {
+          "name": "I agree to share this text",
+          "description": "The selected participants will receive the task and earlier replies as needed."
+        }
+      }
+    },
+    "plan_decision": {
+      "name": "Ask one contact for a signed yes or no (preview)",
+      "description": "Prepare a question for manual review under Configure. Every new plan replaces the previous one. Nothing is sent.",
+      "fields": {
+        "contact": {
+          "name": "Contact",
+          "description": "Select one permanent contact with verified suggestions enabled."
+        },
+        "text": {
+          "name": "Question",
+          "description": "Keep private data out of action traces. Use plain text, up to 1,200 characters."
+        },
+        "kind": {
+          "name": "Purpose",
+          "description": "Choose direct-decision only when one person can answer yes or no."
+        },
+        "selected": {
+          "name": "User choice",
+          "description": "Choose auto only when the user explicitly left the route open."
+        },
+        "team_available": {
+          "name": "Team chat is available",
+          "description": "Set explicitly for auto. If unsure, leave the channel unspecified."
+        },
+        "seconds": {
+          "name": "Reply deadline",
+          "description": "Allow 10 to 300 seconds after opening the reply inbox."
+        },
+        "agent": {
+          "name": "Offer to my assistant first",
+          "description": "Requires your admin account and the aamio decision API. The assistant may only propose a preview."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_contact": {
+      "message": "Check the stored contact. If needed, add it again with a new code."
+    },
+    "invalid_text": {
+      "message": "Use plain text. Leave out secrets, templates and private addresses. Tasks allow 1,200 characters and messages allow 5,600."
+    },
+    "invalid_timeout": {
+      "message": "Choose 10 to 300 seconds."
+    },
+    "not_found": {
+      "message": "Open aamio, then try again. Keep the panel open for lookup or check the address in Custom."
+    },
+    "denied": {
+      "message": "The recipient did not allow this message. Check the contact."
+    },
+    "unsupported_gate": {
+      "message": "This inbox needs an extra step. Ask for a compatible inbox."
+    },
+    "rate_limited": {
+      "message": "Too many requests. Wait a minute and try again."
+    },
+    "offline": {
+      "message": "Check the internet connection on Home Assistant."
+    },
+    "unconfirmed": {
+      "message": "Delivery is uncertain. Check with the recipient before sending again."
+    },
+    "changed": {
+      "message": "The reply inbox changed or expired. No approval was granted."
+    },
+    "invalid_response": {
+      "message": "The service returned an unexpected reply. Check the contact."
+    },
+    "bad_proposal": {
+      "message": "The suggestion must contain only an action and plain text. Try a shorter request."
+    },
+    "no_model": {
+      "message": "Set up an AI Task entity first, or use Try a local exercise."
+    },
+    "model_failed": {
+      "message": "The selected model could not complete the task. Check support for text and structured replies."
+    },
+    "timeout": {
+      "message": "The reply deadline passed. No approval was granted."
+    },
+    "share_required": {
+      "message": "Confirm sharing with the selected participants first."
+    },
+    "same_contact": {
+      "message": "Choose two different contacts."
+    },
+    "choose_contact": {
+      "message": "Choose a loaded permanent contact. Practice can only run a local example."
+    },
+    "cleanup": {
+      "message": "Could not confirm inbox closure. Review stopped. Wait for the inbox to expire."
+    },
+    "invalid_action": {
+      "message": "Select a supported aamio action."
+    }
+  }
+}

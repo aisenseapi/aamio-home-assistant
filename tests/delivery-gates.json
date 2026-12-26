@@ -1,0 +1,14 @@
+[
+  {"gate": {}, "accept": true},
+  {"gate": {"advise":{"pow":{"bits":16,"covers":1}}}, "accept": true},
+  {"gate": {"advise":{"pow":{"bits":16,"covers":1}},"require":{}}, "accept": true},
+  {"gate": {"require":{"pow":{"bits":8,"covers":1}}}, "accept": false},
+  {"gate": {"require":{"per_key":1}}, "accept": false},
+  {"gate": {"advise":{"pow":{"bits":16,"covers":1}},"require":{"per_key":1}}, "accept": false},
+  {"gate": {"later":{"pow":{"bits":8}}}, "accept": false},
+  {"gate": {"advise":{"pow":{"bits":16}},"later":{}}, "accept": false},
+  {"gate": {"require":true}, "accept": false},
+  {"gate": {"require":null}, "accept": false},
+  {"gate": {"require":["pow"]}, "accept": false},
+  {"gate": {"advise":"pow"}, "accept": false}
+]
