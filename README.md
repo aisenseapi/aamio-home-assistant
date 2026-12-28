@@ -22,7 +22,7 @@ The integration needs Home Assistant 2026.12 or later. We tested it with Home As
 
 ## Connect a person
 
-Add another entry and leave **Permanent** and **Auto** selected. Install [aamio for Chrome](https://chromewebstore.google.com/detail/aamio/jniepclnpdicpnhgomooehohccalopda). Choose **Connect a service** and select **Copy the code**. If you already have contacts, choose **New contact** first. Paste it into **aamio code** and choose a name you will recognize. Keep the panel open for automatic lookup when a message is due. Creating the code makes your inbox discoverable by people with your public key while the panel is open.
+Add another entry and leave **Permanent** and **Auto** selected. Install the aamio extension [for Chrome](https://chromewebstore.google.com/detail/aamio/jniepclnpdicpnhgomooehohccalopda) or [for Firefox](https://addons.mozilla.org/firefox/addon/aamio/). Choose **Connect a service** and select **Copy the code**. If you already have contacts, choose **New contact** first. Paste it into **aamio code** and choose a name you will recognize. Keep the panel open for automatic lookup when a message is due. Creating the code makes your inbox discoverable by people with your public key while the panel is open.
 
 Both **Auto** and **Custom** accept a code over HTTP. Prefer HTTPS or localhost when entering a code or keys. On a network page over HTTP you will see this warning.
 
