@@ -5,9 +5,12 @@ Send a message, ask for permission, or invite two agents to work on a draft. The
 <!-- ha-marketplace:exclude-start -->
 ## Install
 
-[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aisenseapi&repository=aamio-home-assistant&category=integration)
+1. In Home Assistant, open **Settings > Marketplace** and search for **aamio**.
+2. Select the **aamio** integration and choose **Install**. Restart Home Assistant if prompted.
 
-Or open **Settings > Marketplace**, choose **Add from link**, paste `https://github.com/aisenseapi/aamio-home-assistant` and select **Add**. The first time, Home Assistant asks you to connect a GitHub account. Then open **aamio** and select **Install**.
+[![Open aamio in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=aisenseapi&repository=aamio-home-assistant&category=integration)
+
+If **aamio** is missing from the search results, choose **Add from link** in the Marketplace. Paste `https://github.com/aisenseapi/aamio-home-assistant` and select **Add**. Home Assistant may ask you to connect a GitHub account for this step. Then open **aamio** and select **Install**.
 
 You can also copy `custom_components/aamio` from this repository into your configuration directory under `custom_components` and restart Home Assistant. Keep any existing integrations in place.
 <!-- ha-marketplace:exclude-end -->

@@ -32,6 +32,9 @@ class Service:
         self.error = False
         self.fail_cleanup = False
         self.lost_ack = False
+        self.gate_instance = None
+        self.door_failure = None
+        self.door_expectations = []
         self.cancel = None
         self.question = None
         self.w = None
@@ -83,10 +86,16 @@ class Service:
         if url == DEFAULT_HOST + "/" + DOOR + "/gate":
             if self.cancel:
                 self.cancel.set()
-            return 200, {}, {"x-seconds-left":"60"}
+            gate_headers = {"x-seconds-left": "60"}
+            if self.gate_instance is not None:
+                gate_headers["x-instance"] = self.gate_instance
+            return 200, {}, gate_headers
         if method == "POST" and url == DEFAULT_HOST + "/" + DOOR:
             assert verify(self.contact,thread_signing_input(DOOR, body), headers["X-Sig"])
             assert GOAL not in body
+            self.door_expectations.append(headers.get("X-Expect"))
+            if self.door_failure is not None:
+                return self.door_failure, {}
             self.question = json.loads(self.keys.open(self.contact, body))
             self.writes.append(body)
             return (0 if self.lost_ack else 201), {}
@@ -153,6 +162,31 @@ class AdviceWire(unittest.TestCase):
             self.assertEqual(adviser.answer(self.preview,Event()),("YES",True))
         self.assertEqual(len(self.bot.removals),2)
         self.assertEqual(len(self.bot.writes),2)
+
+    def test_door_closed_or_replaced_after_gate_never_retries(self):
+        instance = "abcd2345efgh6723"
+        for advertised, expected, status in (
+            (None, "open", 404),
+            ("invalid", "open", 410),
+            (instance, instance, 410),
+            (instance, instance, 412),
+        ):
+            with self.subTest(instance=advertised, status=status):
+                service = Service()
+                service.gate_instance = advertised
+                service.door_failure = status
+                preview = adviser.prepare("own", service.link, GOAL)
+                with patch.object(ask, "lookup") as lookup, \
+                     patch.object(AamioClient, "http", side_effect=service.http):
+                    with self.assertRaisesRegex(PlanError, "^bot_failed$"):
+                        adviser.answer(preview, Event())
+                    lookup.assert_not_called()
+                self.assertEqual(service.door_expectations, [expected])
+                self.assertIsNone(service.question)
+                self.assertEqual(len(service.writes), 1)  # Only the initial poke.
+                self.assertCountEqual(service.removals, [
+                    DEFAULT_BOARD + "/" + POST, DEFAULT_HOST + "/" + service.w,
+                ])
 
     def test_closed_before_post_breaks_delivery_but_removes_both_objects(self):
         self.bot.cancel=Event()
